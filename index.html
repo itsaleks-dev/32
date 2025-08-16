@@ -4,9 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кінопошук | Home work 32</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    
+    <header class="header">
+        <div class="header__inner">
+            <label for="searchBox" class="search">
+                <input type="search" type="search" id="searchBox" name="q" autocomplete="off" class="search__input" aria-label="Пошук фільмів" placeholder="Введіть назву фільма...">
+            </label>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="main__info" aria-live="polite" id="infoLine"></div>
+        <section class="movies" id="resultsList" aria-label="Результати пошуку"></section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__note">Дані отримано з OMDb API. Для кращого результату уточніть повну назву.</p>
+    </footer>
+
+    <template id="movieCardTemplate">
+        <article class="movie">
+            <div class="movie__poster-wrap">
+                <img class="movie__poster" alt="" loading="lazy">
+                <span class="movie__type" data-type></span>
+            </div>
+
+            <div class="movie__body">
+                <h3 class="movie__title" data-title></h3>
+                <div class="movie__meta">
+                    <span class="movie__year" data-year></span>
+                    <a class="movie__more" target="_blank" rel="noopener" data-link>Детальніше</a>
+                </div>
+            </div>
+        </article>
+    </template>
 
     <script src="./js/script.js"></script>
 </body>
