@@ -66,4 +66,10 @@ html, body {
   color: #6c7280;
 }
 
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
 /*# sourceMappingURL=style.css.map */
