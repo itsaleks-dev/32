@@ -1,13 +1,12 @@
 @use './color' as vars;
+@use './mixins' as mixin;
 
 * * {
     box-sizing: border-box;
 }
 
 html, body {
-    margin: 0;
-    padding: 0;
-    font-size: 14px;
+    @include mixin.htmlBody;
     background: vars.$bg;
     color: vars.$text;
 }
