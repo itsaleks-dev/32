@@ -10,4 +10,27 @@ html, body {
   color: #1a1d29;
 }
 
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid #6c7280;
+  background: #f7f8fa;
+  backdrop-filter: blur(6px);
+}
+.header__inner {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin: 0 auto;
+  padding: 14px 16px;
+  gap: 16px;
+}
+.header__logo {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.7px;
+}
+
 /*# sourceMappingURL=style.css.map */
