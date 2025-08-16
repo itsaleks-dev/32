@@ -16,3 +16,12 @@ const FALLBACK_POSTER =
   `);
 
   let lastController = null;
+
+  function showMessage(text, kind = 'info') {
+    infoLine.textContent = text || '';
+    infoLine.classList.remove('error-line', 'empty-line');
+  }
+
+  function clearResults() {
+    resultsList.innerHTML = '';
+  }
