@@ -48,3 +48,16 @@
         }
     }
 }
+
+.main {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 16px;
+
+    &__info {
+        min-height: 24px;
+        margin: 8px 0 12px;
+        font-size: 14px;
+        color: vars.$muted;
+    }
+}

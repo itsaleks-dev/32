@@ -54,4 +54,16 @@ html, body {
   box-shadow: 0 0 0 6px rgba(77, 163, 255, 0.35);
 }
 
+.main {
+  max-width: 1100px;
+  margin: 18px auto;
+  padding: 0 16px;
+}
+.main__info {
+  min-height: 24px;
+  margin: 8px 0 12px;
+  font-size: 14px;
+  color: #6c7280;
+}
+
 /*# sourceMappingURL=style.css.map */
