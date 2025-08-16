@@ -25,3 +25,25 @@ const FALLBACK_POSTER =
   function clearResults() {
     resultsList.innerHTML = '';
   }
+
+  function makeCard(item) {
+    const node = cardTpl.content.firstElementChild.cloneNode(true);
+    const poster = node.querySelector('.movie__poster');
+    const type = node.querySelector('[data-type]');
+    const title = node.querySelector('[data-title]');
+    const year = node.querySelector('[data-year]');
+    const link = node.querySelector('[data-link]');
+
+    poster.src = (item.Poster && item.Poster !== 'N/A') ? item.Poster : FALLBACK_POSTER;
+    poster.alt = item.Title || 'Без назви';
+    poster.onerror = () => {
+        poster.src = FALLBACK_POSTER;
+    };
+
+    type.textContent = item.Type || 'title';
+    title.textContent = item.Title || 'Без назви';
+    year.textContent = item.Year ? `Рік: ${item.Year}` : 'Рік невідомий';
+    link.href = `https://www.imdb.com/title/${item.imdbID}/`;
+
+    return node;
+  }
