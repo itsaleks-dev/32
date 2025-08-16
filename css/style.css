@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * * {
   box-sizing: border-box;
 }
@@ -149,6 +150,26 @@ html, body {
 .footer__note {
   margin: 0;
   font-size: 14px;
+}
+
+.is-loading::after {
+  content: "Завантаження...";
+  display: inline-block;
+  margin-left: 8px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.error-line {
+  color: #d9534f;
+}
+
+.empty-line {
+  color: #6c7280;
 }
 
 /*# sourceMappingURL=style.css.map */
