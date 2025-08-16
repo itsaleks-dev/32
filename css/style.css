@@ -141,4 +141,14 @@ html, body {
   box-shadow: 0 0 0 4px rgba(77, 163, 255, 0.35);
 }
 
+.footer {
+  padding: 24px 16px;
+  text-align: center;
+  color: #6c7280;
+}
+.footer__note {
+  margin: 0;
+  font-size: 14px;
+}
+
 /*# sourceMappingURL=style.css.map */
