@@ -47,3 +47,11 @@ const FALLBACK_POSTER =
 
     return node;
   }
+
+  function renderResults(list) {
+    clearResults();
+    const frag = document.createDocumentFragment();
+    list.forEach(item => frag.appendChild(makeCard(item)));
+    resultsList.appendChild(frag);
+  }
+  
