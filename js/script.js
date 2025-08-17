@@ -54,4 +54,11 @@ const FALLBACK_POSTER =
     list.forEach(item => frag.appendChild(makeCard(item)));
     resultsList.appendChild(frag);
   }
-  
+
+  function getUrl(query) {
+    const params = new URLSearchParams({
+        apikey: API_KEY,
+        s: query.trim()
+    });
+    return `${API_URL}?${params.toString()}`;
+  }
