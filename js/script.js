@@ -26,25 +26,23 @@ function clearResults() {
     resultsList.innerHTML = "";
 }
 
-function makeCard(item) {
+function makeCard({ Poster, Type, Title, Year, imdbID}) {
     const node = cardTpl.content.firstElementChild.cloneNode(true);
     const poster = node.querySelector(".movie__poster");
     const type = node.querySelector("[data-type]");
     const title = node.querySelector("[data-title]");
     const year = node.querySelector("[data-year]");
     const link = node.querySelector("[data-link]");
+    const fallback = FALLBACK_POSTER;
 
-    poster.src =
-        item.Poster && item.Poster !== "N/A" ? item.Poster : FALLBACK_POSTER;
-    poster.alt = item.Title || "Без назви";
-    poster.onerror = () => {
-        poster.src = FALLBACK_POSTER;
-    };
+    poster.src = (Poster && Poster !== 'N/A') ? Poster : fallback;
+    poster.alt = Title || 'Без назви';
+    poster.onerror = () => (poster.src = fallback);
 
-    type.textContent = item.Type || "title";
-    title.textContent = item.Title || "Без назви";
-    year.textContent = item.Year ? `Рік: ${item.Year}` : "Рік невідомий";
-    link.href = `https://www.imdb.com/title/${item.imdbID}/`;
+    type.textContent = Type || 'title';
+    title.textContent = Title || 'Без назви';
+    year.textContent = Year ? `Рік: ${Year}` : 'Рік невідомий';
+    link.href = `https://www.imdb.com/title/${imdbID}/`;
 
     return node;
 }
@@ -65,62 +63,55 @@ function getUrl(query) {
 }
 
 async function fetchMovies(query) {
-    if (!/^[a-z0-9]+$/i.test(API_KEY)) {
-        throw new Error("invalid-api-key-format");
-    }
-    if (lastController) lastController.abort();
+    if (!/^[a-z0-9]+$/i.test(API_KEY)) throw new Error('invalid-api-key-format');
+    lastController?.abort();
     lastController = new AbortController();
 
     const res = await fetch(getUrl(query), { signal: lastController.signal });
-    if (!res.ok) {
-        const err = new Error("http-error");
-        err.status = res.status;
-        throw err;
-    }
+    if (!res.ok) throw Object.assign(new Error('http-error'), { status: res.status });
 
-    const data = await res.json();
-    return data;
+    return res.json();
 }
 
 async function doSearch(query) {
-    if (query.trim().length < 2) {
-        clearResults();
-        showMessage('ВВедіть щонайменше 2 символи для пошуку...', 'empty');
-        return;
+  query = query.trim();
+  if (query.length < 2) {
+    clearResults();
+    showMessage("Введіть щонайменше 2 символи для пошуку...", "empty");
+    return;
+  }
+
+  showMessage("Шукаю...");
+
+  try {
+    const data = await fetchMovies(query);
+
+    if (data.Response === "False") {
+      showMessage(
+        /invalid api key/i.test(data.Error)
+          ? "Невірний API-ключ!"
+          : data.Error || "Нічого не знайдено.",
+        /invalid api key/i.test(data.Error) ? "error" : "empty"
+      );
+      clearResults();
+      return;
     }
-    showMessage('Шукаю...');
 
-    try {
-        const data = await fetchMovies(query);
+    renderResults(data.Search);
+    showMessage(`Знайдено ${data.totalResults} результатів`);
+  } catch (err) {
+    if (err.name === "AbortError") return;
 
-        if (data.Response === 'False') {
-            if (/invalid api key/i.test(data.Error)) {
-                showMessage('Невірнийц Api-ключ!', 'error');
-            } else {
-                showMessage(data.Error || 'Нічого не знайдено.', 'empty');
-            }
-            clearResults();
-            return;
-        }
+    const messages = {
+      "invalid-api-key-format": "API-ключ вказано некоректно. Вкажіть лише сам ключ.",
+      "http-error": err.status === 401
+        ? "HTTP 401 — доступ заборонено. Перевірте API-ключ."
+        : `HTTP ${err.status} — помилка сервера.`,
+    };
 
-        renderResults(data.Search);
-        showMessage(`Знайдено ${data.totalResults} результатів`);
-    } catch (err) {
-        if (err.name === 'AbortError') return;
-
-        if (err.message === 'Invalid-api-key-format') {
-            showMessage('Api-ключ вказано некоретною Вкажіть лише сам ключ.', 'error');
-        } else if (err.message === 'http-error') {
-            if (err.status === 401) {
-                showMessage('HTTP 401 - доступ заборонено. Перевірте API-ключ', 'error');
-            } else {
-                showMessage(`HTTP ${err.status} - помилка сервера.`, 'error');
-            }
-        } else {
-            showMessage('Сталася помилка під час запиту', 'error');
-        }
-        console.error(err);
-    }
+    showMessage(messages[err.message] || "Сталася помилка під час запиту.", "error");
+    console.error(err);
+  }
 }
 
 function debounce(fn, ms = 1000) {
