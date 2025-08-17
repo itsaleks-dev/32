@@ -122,3 +122,11 @@ async function doSearch(query) {
         console.error(err);
     }
 }
+
+function debounce(fn, ms = 1000) {
+    let timer;
+    return(...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), ms);
+    }
+}
