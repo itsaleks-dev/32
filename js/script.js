@@ -130,3 +130,10 @@ function debounce(fn, ms = 1000) {
         timer = setTimeout(() => fn(...args), ms);
     }
 }
+
+searchBox.addEventListener(
+    'input',
+    debounce((e) => {
+        doSearch(e.target.value);
+    })
+);
