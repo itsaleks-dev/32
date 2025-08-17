@@ -81,3 +81,44 @@ async function fetchMovies(query) {
     const data = await res.json();
     return data;
 }
+
+async function doSearch(query) {
+    if (query.trim().length < 2) {
+        clearResults();
+        showMessage('ВВедіть щонайменше 2 символи для пошуку...', 'empty');
+        return;
+    }
+    showMessage('Шукаю...');
+
+    try {
+        const data = await fetchMovies(query);
+
+        if (data.Response === 'False') {
+            if (/invalid api key/i.test(data.Error)) {
+                showMessage('Невірнийц Api-ключ!', 'error');
+            } else {
+                showMessage(data.Error || 'Нічого не знайдено.', 'empty');
+            }
+            clearResults();
+            return;
+        }
+
+        renderResults(data.Search);
+        showMessage(`Знайдено ${data.totalResults} результатів`);
+    } catch (err) {
+        if (err.name === 'AbortError') return;
+
+        if (err.message === 'Invalid-api-key-format') {
+            showMessage('Api-ключ вказано некоретною Вкажіть лише сам ключ.', 'error');
+        } else if (err.message === 'http-error') {
+            if (err.status === 401) {
+                showMessage('HTTP 401 - доступ заборонено. Перевірте API-ключ', 'error');
+            } else {
+                showMessage(`HTTP ${err.status} - помилка сервера.`, 'error');
+            }
+        } else {
+            showMessage('Сталася помилка під час запиту', 'error');
+        }
+        console.error(err);
+    }
+}
